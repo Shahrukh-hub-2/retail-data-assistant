@@ -1,0 +1,18 @@
+[
+  {"question": "How many days do I have to return most items?", "expected_source": "returns.md", "must_contain": "30"},
+  {"question": "Can I return electronics after 3 weeks?", "expected_source": "returns.md", "must_contain": "14"},
+  {"question": "Can I return food I bought yesterday?", "expected_source": "returns.md", "must_contain": "damaged"},
+  {"question": "How long do card refunds take?", "expected_source": "refunds.md", "must_contain": "5 to 7"},
+  {"question": "What happens if I don't have a receipt?", "expected_source": "refunds.md", "must_contain": "store credit"},
+  {"question": "How do I get my money back if I paid cash?", "expected_source": "refunds.md", "must_contain": "cash"},
+  {"question": "Is delivery free for an order of AED 150?", "expected_source": "delivery.md", "must_contain": "free"},
+  {"question": "How much is the delivery fee for small orders?", "expected_source": "delivery.md", "must_contain": "15"},
+  {"question": "How much does express delivery cost?", "expected_source": "delivery.md", "must_contain": "25"},
+  {"question": "How many points do I earn per AED 10?", "expected_source": "loyalty.md", "must_contain": "1 point"},
+  {"question": "When do my loyalty points expire?", "expected_source": "loyalty.md", "must_contain": "12 months"},
+  {"question": "My item arrived broken, how long do I have to report it?", "expected_source": "damaged_items.md", "must_contain": "48"},
+  {"question": "What time do stores open on Friday?", "expected_source": "store_hours.md", "must_contain": "2 PM"},
+  {"question": "Do you sell cars?", "expected_source": null, "must_contain": "don't know"},
+  {"question": "What is the CEO's name?", "expected_source": null, "must_contain": "don't know"},
+  {"question": "Do you deliver to Riyadh?", "expected_source": null, "must_contain": "don't know"}
+]

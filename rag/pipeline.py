@@ -6,6 +6,7 @@ import ollama
 DOCS_DIR = Path("data/docs")
 EMBED_MODEL = "nomic-embed-text"
 CHAT_MODEL = "llama3.2"
+NO_ANSWER = "I don't know based on the store policies."
 
 client = chromadb.PersistentClient(path="chroma_db")
 
@@ -52,14 +53,18 @@ def answer(question, k=3):
     chunks, sources = retrieve(question, k)
     context = "\n\n".join(chunks)
     prompt = (
-        "Answer the question using ONLY the context below. "
-        "If the answer is not in the context, say: "
-        "'I don't know based on the store policies.'\n\n"
+        "You are a customer support assistant for Desert Mart.\n"
+        "Rules:\n"
+        "1. Answer ONLY using facts from the context below.\n"
+        "2. You may do simple reasoning or maths with those facts, "
+        "for example converting weeks to days or comparing amounts.\n"
+        "3. If the context has no facts about the question at all, reply with exactly "
+        f"this sentence and nothing else: {NO_ANSWER}\n"
+        "4. Never guess and never use outside knowledge.\n\n"
         f"Context:\n{context}\n\nQuestion: {question}"
     )
     reply = ollama.chat(model=CHAT_MODEL, messages=[{"role": "user", "content": prompt}])
     return reply["message"]["content"], sources
-
 
 if __name__ == "__main__":
     print("Chunks indexed:", build_index())
