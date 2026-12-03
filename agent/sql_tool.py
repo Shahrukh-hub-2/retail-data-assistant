@@ -78,26 +78,29 @@ def run_sql(sql):
     return columns, rows
 
 
-if __name__ == "__main__":
-    question = input("Ask a sales question: ")
-
+def ask_sales(question):
     if is_write_request(question):
         print("\nRefused: I can only read sales data, not change it.")
-    else:
-        sql = generate_sql(question)
-        if sql.strip().upper() == "NOT_ALLOWED":
-            print("\nRefused: I can only read sales data, not change it.")
-        else:
-            print("\nProposed SQL:\n" + sql)
-            if not is_safe(sql):
-                print("\nBlocked: only single SELECT queries are allowed.")
-            elif input("\nRun this SQL? (y/n): ").strip().lower() != "y":
-                print("Cancelled by user.")
-            else:
-                try:
-                    columns, rows = run_sql(sql)
-                    print("\n" + " | ".join(columns))
-                    for row in rows:
-                        print(" | ".join(str(v) for v in row))
-                except sqlite3.Error as e:
-                    print(f"\nSQL error: {e}")
+        return
+    sql = generate_sql(question)
+    if sql.strip().upper() == "NOT_ALLOWED":
+        print("\nRefused: I can only read sales data, not change it.")
+        return
+    print("\nProposed SQL:\n" + sql)
+    if not is_safe(sql):
+        print("\nBlocked: only single SELECT queries are allowed.")
+        return
+    if input("\nRun this SQL? (y/n): ").strip().lower() != "y":
+        print("Cancelled by user.")
+        return
+    try:
+        columns, rows = run_sql(sql)
+        print("\n" + " | ".join(columns))
+        for row in rows:
+            print(" | ".join(str(v) for v in row))
+    except sqlite3.Error as e:
+        print(f"\nSQL error: {e}")
+
+
+if __name__ == "__main__":
+    ask_sales(input("Ask a sales question: "))
