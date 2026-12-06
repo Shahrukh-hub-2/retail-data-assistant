@@ -1,5 +1,6 @@
 cat > README.md << 'EOF'
 # Retail Data Assistant
+![CI](https://github.com/Shahrukh-hub-2/retail-data-assistant/actions/workflows/ci.yml/badge.svg)
 
 An AI agent API for a made-up Dubai supermarket, **Desert Mart**. It answers **policy questions** from documents (RAG) and **sales questions** from a database (text-to-SQL), with a human approval step before any SQL runs.
 
@@ -103,6 +104,6 @@ docker run -p 8000:8000 -e API_KEY=dev-secret-123 -e OLLAMA_HOST=http://host.doc
 - [x] Agent: routing, text-to-SQL, human approval, safety layers
 - [x] Docker, API key, caching
 - [x] Streamlit chat page
-- [ ] CI/CD with GitHub Actions
+- [x] CI with GitHub Actions
 - [ ] AWS deployment
 EOF
