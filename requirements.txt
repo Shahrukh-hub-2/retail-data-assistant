@@ -3,3 +3,5 @@ uvicorn
 pydantic
 chromadb
 ollama
+streamlit
+requests

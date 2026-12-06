@@ -102,7 +102,7 @@ docker run -p 8000:8000 -e API_KEY=dev-secret-123 -e OLLAMA_HOST=http://host.doc
 - [x] Evaluation: recall@k, accuracy, guardrail, regression testing
 - [x] Agent: routing, text-to-SQL, human approval, safety layers
 - [x] Docker, API key, caching
-- [ ] Streamlit chat page
+- [x] Streamlit chat page
 - [ ] CI/CD with GitHub Actions
 - [ ] AWS deployment
 EOF
